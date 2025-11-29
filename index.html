@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice Roll Simulator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <h1>Dice Roll Simulator</h1>
+    <div class="dice" id="dice">&#9860;</div>
+    <button id="roll-button">Roll Dice</button>
+    <ul id="roll-history">
+      <li>Roll 1: <span>&#9860;</span></li>
+      <li>Roll 2: <span>&#9856;</span></li>
+    </ul>
+    <script>
+      const diceEl = document.getElementById("dice");
+      const btnEl = document.getElementById("roll-button");
+      const rollhistory = document.getElementById("roll-history");
+      let rollHistory = [];
+
+      function rollDice() {
+        const rollResult = Math.floor(Math.random() * 6) + 1;
+        const diceFace = getDiceFace(rollResult);
+        diceEl.innerHTML = diceFace;
+        rollHistory.push(rollResult);
+        updateRollHistory();
+      }
+      function updateRollHistory() {
+        rollhistory.innerHTML = "";
+        for (let i = 0; i < rollHistory.length; i++) {
+          const listItem = document.createElement("li");
+          listItem.innerHTML = `Roll ${i + 1}: <span> ${getDiceFace(
+            rollHistory[i]
+          )}</span>`;
+          rollhistory.appendChild(listItem);
+        }
+      }
+      function getDiceFace(rollResult) {
+        switch (rollResult) {
+          case 1:
+            return "&#9856";
+          case 2:
+            return "&#9857";
+          case 3:
+            return "&#9858";
+          case 4:
+            return "&#9856";
+          case 5:
+            return "&#9860";
+          case 6:
+            return "&#9861";
+          default:
+            return "";
+        }
+      }
+
+      btnEl.addEventListener("click", () => {
+        diceEl.classList.add("roll-animation");
+        setTimeout(() => {
+          diceEl.classList.remove("roll-animation");
+          rollDice();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
